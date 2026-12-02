@@ -2,8 +2,6 @@
 
 Wei Che Hsu | Cityscapes → FoggyCityscapes | Windows PowerShell
 
-**Training instructions:** [English Word](docs/ConfMix_Training_EN.docx) · [English PDF](docs/ConfMix_Training_EN.pdf) · [中文 Word](docs/ConfMix_Training_ZH.docx) · [中文 PDF](docs/ConfMix_Training_ZH.pdf) · [PowerShell commands as plain text](docs/commands.ps1.txt).
-
 1. Open PowerShell in the repository root, create a Python 3.11 environment, install `requirements.txt` and verify CUDA.
 2. Download the clear images, foggy images and fine annotations using an activated [Cityscapes account](https://www.cityscapes-dataset.com/downloads/). The data are not included. If you already have the fully prepared dataset, check its counts instead: 2,975 clear training images, 2,975 foggy training images and 500 foggy validation images.
 3. Set the eight-class dataset paths. Verify the bundled checkpoint at `runs/train/city2foggy_source20/weights/last.pt`. Its SHA-256 is `937c76b2377473251951ac82d297273bf856e373d170276f5697a92fe2eaff39`.
