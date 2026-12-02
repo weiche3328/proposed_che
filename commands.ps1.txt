@@ -1,0 +1,89 @@
+# Set up the project and get the data
+
+# 1  Open PowerShell in the repository
+py -3.11 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r .\requirements.txt
+.\.venv\Scripts\python.exe -c "import torch; print(torch.__version__, torch.cuda.is_available())"
+
+# 1A  Install the downloader and create the folders
+.\.venv\Scripts\python.exe -m pip install "cityscapesscripts==2.3.0" gdown
+New-Item -ItemType Directory -Force ".\datasets\archives" | Out-Null
+New-Item -ItemType Directory -Force ".\datasets\raw" | Out-Null
+
+# 1B  Download three packages from your activated Cityscapes account
+& .\.venv\Scripts\csDownload.exe -d ".\datasets\archives" leftImg8bit_trainvaltest.zip
+& .\.venv\Scripts\csDownload.exe -d ".\datasets\archives" leftImg8bit_trainvaltest_foggy.zip
+& .\.venv\Scripts\csDownload.exe -d ".\datasets\archives" gtFine_trainvaltest.zip
+
+# 1C  Extract each complete ZIP into the same raw-data folder
+.\.venv\Scripts\python.exe -m zipfile -e ".\datasets\archives\leftImg8bit_trainvaltest.zip" ".\datasets\raw"
+.\.venv\Scripts\python.exe -m zipfile -e ".\datasets\archives\leftImg8bit_trainvaltest_foggy.zip" ".\datasets\raw"
+.\.venv\Scripts\python.exe -m zipfile -e ".\datasets\archives\gtFine_trainvaltest.zip" ".\datasets\raw"
+
+# Prepare both training sets
+
+# 1D  Prepare the local dataset
+$old = ".\data\Cityscapes2Foggy_windows.yaml"
+$backup = "Cityscapes2Foggy_windows.$(Get-Date -Format yyyyMMddHHmmssfff).yaml"
+if (Test-Path $old) { Rename-Item -LiteralPath $old -NewName $backup -ErrorAction Stop }
+.\.venv\Scripts\python.exe .\prepare_confmix_windows.py --root .
+
+# 1E  Check the number of images in each split
+(Get-ChildItem ".\datasets\confmix_city2foggy\Cityscapes\images\train" -Recurse -File -Filter *.png -ErrorAction Stop).Count
+(Get-ChildItem ".\datasets\confmix_city2foggy\FoggyCityscapes\images\train" -Recurse -File -Filter *.png -ErrorAction Stop).Count
+(Get-ChildItem ".\datasets\confmix_city2foggy\FoggyCityscapes\images\val" -Recurse -File -Filter *.png -ErrorAction Stop).Count
+
+# 2A  Create the dataset YAML the training script will use
+$data = ".\data\Cityscapes2Foggy_local.yaml"
+$cfg = @("path: .")
+$cfg += "train: datasets/confmix_city2foggy/Cityscapes/images/train"
+$cfg += "val: datasets/confmix_city2foggy/FoggyCityscapes/images/val"
+$cfg += "uda: datasets/confmix_city2foggy/FoggyCityscapes/images/train"
+$cfg += "nc: 8"
+$cfg += "names: [person, car, train, rider, truck, motorcycle, bicycle, bus]"
+$cfg | Set-Content -Encoding ascii $data
+
+# 2B  Check the included source20 starting weights
+$source = ".\runs\train\city2foggy_source20\weights\last.pt"
+$expected = "937c76b2377473251951ac82d297273bf856e373d170276f5697a92fe2eaff39"
+$actual = (Get-FileHash $source -Algorithm SHA256).Hash
+if ($actual -ne $expected) { throw "source20 checkpoint hash mismatch." }
+
+# Train for 50 adaptation epochs
+
+# 2C  Set the training options
+$env:TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD = "1"
+$hyp = ".\ablation_setup\gamma_v1\hyp.yaml"
+$project = ".\runs\train"
+$stamp = Get-Date -Format yyyyMMdd_HHmmss
+$run = "prof_gamma1_50_$stamp"
+$trainOpts = @("--data", $data, "--hyp", $hyp, "--project", $project)
+$trainOpts += @("--gamma-mode", "one", "--imgsz", "640", "--batch-size", "2")
+$trainOpts += @("--workers", "0", "--device", "0", "--optimizer", "SGD")
+$trainOpts += @("--label-smoothing", "0.0", "--patience", "100", "--save-period", "-1")
+$trainOpts += @("--max-det-pct", "100", "--bbox_interval", "-1", "--freeze", "0")
+
+# 2D  Run all 50 adaptation epochs
+.\.venv\Scripts\python.exe -u .\uda_train_gamma_ablation.py @trainOpts --weights $source --epochs 50 --name $run
+
+# Evaluate your model or rebuild source20
+
+# 3  Evaluate the new checkpoint at 960 and 640 pixels
+$new = "$project\$run\weights\last.pt"
+if (-not (Test-Path $new)) { throw "New training checkpoint not found: $new" }
+$valOpts = @("--weights", $new, "--data", $data, "--device", "0", "--workers", "0")
+$valOpts += @("--conf-thres", "0.001", "--iou-thres", "0.5", "--verbose")
+.\.venv\Scripts\python.exe -u .\uda_val.py @valOpts --img 960 --batch-size 1 --name "${run}_960"
+.\.venv\Scripts\python.exe -u .\uda_val.py @valOpts --img 640 --batch-size 4 --name "${run}_640"
+
+# A  Optional: train the 20-epoch source checkpoint
+if (-not (Test-Path .\yolov5s.pt)) { throw "Missing yolov5s.pt" }
+if (-not (Test-Path .\data\images\bus.jpg)) { throw "Missing data/images/bus.jpg" }
+$env:TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD = "1"
+$sourceRun = "prof_source20_$(Get-Date -Format yyyyMMdd_HHmmss)"
+$sourceHyp = ".\runs\train\city2foggy_source20\hyp.yaml"
+$opts = @("--weights", ".\yolov5s.pt", "--data", $data, "--hyp", $sourceHyp)
+$opts += @("--epochs", "20", "--imgsz", "640", "--batch-size", "2")
+$opts += @("--workers", "0", "--device", "0", "--optimizer", "SGD")
+.\.venv\Scripts\python.exe -u .\train.py @opts --name $sourceRun
+$source = ".\runs\train\$sourceRun\weights\last.pt"

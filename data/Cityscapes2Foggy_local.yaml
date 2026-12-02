@@ -1,0 +1,9 @@
+# Local dataset configuration for commands run from the repository root.
+# Target TRAIN label files must remain empty. Preparation writes its own absolute-path YAML.
+path: .
+train: datasets/confmix_city2foggy/Cityscapes/images/train
+val: datasets/confmix_city2foggy/FoggyCityscapes/images/val
+uda: datasets/confmix_city2foggy/FoggyCityscapes/images/train
+nc: 8
+names: [person, car, train, rider, truck, motorcycle, bicycle, bus]
+download:

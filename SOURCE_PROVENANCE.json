@@ -1,0 +1,567 @@
+{
+  "schema_version": "confmix-prof-handoff-v1",
+  "source_archive": "ConfMix_release_assets_corrected.zip",
+  "source_archive_sha256": "5cc5dcb85c73435680308bd9d1c9f8e1d435c9a64f0f7a8cb3142fb74303c5d9",
+  "upstream": {
+    "confmix_repository": "https://github.com/giuliomattolin/ConfMix",
+    "confmix_paper": "ConfMix: Unsupervised Domain Adaptation for Object Detection via Confidence-Based Mixing",
+    "authors": [
+      "Giulio Mattolin",
+      "Luca Zanella",
+      "Elisa Ricci",
+      "Yiming Wang"
+    ],
+    "venue": "WACV 2023",
+    "yolov5_repository": "https://github.com/ultralytics/yolov5",
+    "license": "GPL-3.0; LICENSE preserved verbatim"
+  },
+  "initialization": {
+    "path": "runs/train/city2foggy_source20/weights/last.pt",
+    "sha256": "937c76b2377473251951ac82d297273bf856e373d170276f5697a92fe2eaff39",
+    "size_bytes": 14405231,
+    "deserialized_during_handoff": false
+  },
+  "scope": [
+    "Source20-checkpoint to gamma-one adaptation training, and independent evaluation.",
+    "Source-only appendix code and matching source20 settings retained, but original pretrained yolov5s.pt and data/images/bus.jpg are external prerequisites.",
+    "models/ and utils/ Python/configuration sources are retained to preserve checkpoint classes and import compatibility.",
+    "uda_train.py is the repaired pre-ablation trainer, retained as method provenance; the guide invokes uda_train_gamma_ablation.py."
+  ],
+  "verification_limits": [
+    "Source bytes/checkpoint SHA and static imports were checked; uploaded code and checkpoint were not executed/deserialized here.",
+    "Raw datasets, personal logs, generated experiments, virtual environments, Git metadata, historical final gamma and source-plus50 weights are intentionally excluded.",
+    "Requirements contain pip index directives; the legacy in-program pkg_resources checker may emit a nonfatal parser message. Use pip -r requirements.txt for installation."
+  ],
+  "files": [
+    {
+      "path": "LICENSE",
+      "source_member": "LICENSE",
+      "sha256": "30fe6a9234d8eee5b098e6a261eacc810dd7d7152e4108a6d1f71ba048f42bc9",
+      "size_bytes": 35801,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "ablation_setup/gamma_v1/hyp.yaml",
+      "source_member": "ablation_setup/gamma_v1/hyp.yaml",
+      "sha256": "e6a6d755ad525c4dac609334c528ec21c219d4e355096b9b9599206c12115f4b",
+      "size_bytes": 401,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "data/Cityscapes2Foggy.yaml",
+      "source_member": "data/Cityscapes2Foggy.yaml",
+      "sha256": "868f6342cc8c6643283e78cd5445955bbcd34766bdfd145a95f55cf8c77fb764",
+      "size_bytes": 2650,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "data/hyps/hyp.scratch-low.yaml",
+      "source_member": "data/hyps/hyp.scratch-low.yaml",
+      "sha256": "7c7e9302a77c29d926c1209b28582b4cf93ac977b124bf561506ad37742da97f",
+      "size_bytes": 1725,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "export.py",
+      "source_member": "export.py",
+      "sha256": "1a6a537de53d8f30b34ce29d3f2e5ac2e3ede44386069fd3d52b3031223f8e0b",
+      "size_bytes": 30327,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/__init__.py",
+      "source_member": "models/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/common.py",
+      "source_member": "models/common.py",
+      "sha256": "581a39d846ca2459629eca46926401cfc92d3bbc9b9f16193ce6b25592b7c8fb",
+      "size_bytes": 37615,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/experimental.py",
+      "source_member": "models/experimental.py",
+      "sha256": "1735aa08c5d35a68aab72bc2a828c706fdf436ccdd0f1ea72357cdd5bf42eb44",
+      "size_bytes": 4252,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/anchors.yaml",
+      "source_member": "models/hub/anchors.yaml",
+      "sha256": "6cb3f4b05c585a5e1ff49a5ea95c15905a2f35a065c746f5b05cd1c0130f1a62",
+      "size_bytes": 3394,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov3-spp.yaml",
+      "source_member": "models/hub/yolov3-spp.yaml",
+      "sha256": "e4be01f15aa1c9a22804259aedd52373e0bd73ad83896517317664301a637772",
+      "size_bytes": 1618,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov3-tiny.yaml",
+      "source_member": "models/hub/yolov3-tiny.yaml",
+      "sha256": "6717ec688190aa2071f442f9cc646ff9d6045a67c904a8a9bf59b539030eb590",
+      "size_bytes": 1273,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov3.yaml",
+      "source_member": "models/hub/yolov3.yaml",
+      "sha256": "f3ac741f928d204348474db95e6cfd95726e7948fd3b30dbbadef137e2d8625f",
+      "size_bytes": 1609,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5-bifpn.yaml",
+      "source_member": "models/hub/yolov5-bifpn.yaml",
+      "sha256": "4cec677a2e308e2a0f4d34286d6c58cba7c16c21f6e061f26ad38a6a6352e7b2",
+      "size_bytes": 1471,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5-fpn.yaml",
+      "source_member": "models/hub/yolov5-fpn.yaml",
+      "sha256": "c129faa5b5807287a46d00d591a3bc0eeab1d91408eb42a05814eb897c72eb07",
+      "size_bytes": 1256,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5-p2.yaml",
+      "source_member": "models/hub/yolov5-p2.yaml",
+      "sha256": "3f366193d939717de2b314e88ede750a836beb83f0cea49dfef05c087caffdf7",
+      "size_bytes": 1741,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5-p34.yaml",
+      "source_member": "models/hub/yolov5-p34.yaml",
+      "sha256": "092eeee3869f94b5592ce5d9b40ed82d8a6152995f22b14d1238f0e9af5aad31",
+      "size_bytes": 1390,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5-p6.yaml",
+      "source_member": "models/hub/yolov5-p6.yaml",
+      "sha256": "65c6ef5bcf57ebfc7d34595f42be2886fa741768e033f66413c43fddc633c5b0",
+      "size_bytes": 1797,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5-p7.yaml",
+      "source_member": "models/hub/yolov5-p7.yaml",
+      "sha256": "a89f25a2996606dfc52ae79d26dfd4a42151fa18bd7842b3066e376eb4939291",
+      "size_bytes": 2189,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5-panet.yaml",
+      "source_member": "models/hub/yolov5-panet.yaml",
+      "sha256": "1341a9c3558624cda3f445a4d624b4dded678e59c32f8161f3560cf2973d4eea",
+      "size_bytes": 1455,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5l6.yaml",
+      "source_member": "models/hub/yolov5l6.yaml",
+      "sha256": "dfa85d5213bff7475b4487f2c0cf8b98f75a1e0fb1d226d784ac7e47b3adae37",
+      "size_bytes": 1880,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5m6.yaml",
+      "source_member": "models/hub/yolov5m6.yaml",
+      "sha256": "04c48e38528f23ee6483a3705551ad525a8476a045eac2b0f932f542bb2ff9cf",
+      "size_bytes": 1882,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5n6.yaml",
+      "source_member": "models/hub/yolov5n6.yaml",
+      "sha256": "b320fb4130cf4a6ebcda5f1fc39d2b92735dcea127ebdf3d969dfedce5b9b57a",
+      "size_bytes": 1882,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5s-cbam.yaml",
+      "source_member": "models/hub/yolov5s-cbam.yaml",
+      "sha256": "40ceded71f25e8047353ec325fc5e02b7ebe7051dd651ff1acf5a27f8bd78f0d",
+      "size_bytes": 1531,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5s-ghost.yaml",
+      "source_member": "models/hub/yolov5s-ghost.yaml",
+      "sha256": "717f39a83c11f58dcc8245e23d79efdda8ff8a3454a12e92b348e00893d52dc4",
+      "size_bytes": 1531,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5s-transformer.yaml",
+      "source_member": "models/hub/yolov5s-transformer.yaml",
+      "sha256": "616d0fcf90f3228c31e2f5a097210f2467b4aa1affda06d0a0b773e074040d76",
+      "size_bytes": 1489,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5s6.yaml",
+      "source_member": "models/hub/yolov5s6.yaml",
+      "sha256": "579e694323f4f3a5db44f747e1d60cbed14885c4f6f1b17c1074adb29039a85a",
+      "size_bytes": 1882,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/hub/yolov5x6.yaml",
+      "source_member": "models/hub/yolov5x6.yaml",
+      "sha256": "0fce7b65792be1c3b914652e261c98d4457d8c4bb303bec26fe1181ad5b0ea5f",
+      "size_bytes": 1882,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/tf.py",
+      "source_member": "models/tf.py",
+      "sha256": "ecac0aa7eedd56c5f25d2826f3379acb529202e20d40fd4098f2a4a297306a06",
+      "size_bytes": 26082,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/yolo.py",
+      "source_member": "models/yolo.py",
+      "sha256": "610729225dff8ec06362aa5babb0e6f140441c0555d2c35daf409d8bb88ff872",
+      "size_bytes": 18314,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/yolo_original.py",
+      "source_member": "models/yolo_original.py",
+      "sha256": "b095eb71028fb2390e52bfe0b3b722077ee474d888c1e83ed74da3993bceefe1",
+      "size_bytes": 15693,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/yolov5l.yaml",
+      "source_member": "models/yolov5l.yaml",
+      "sha256": "e37e1c3f19fa144f1005fa2cb08d2d349de663d4c18be1c0be9c3264ab3bb74b",
+      "size_bytes": 1449,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/yolov5m.yaml",
+      "source_member": "models/yolov5m.yaml",
+      "sha256": "bba60aebda98612c22400cb966baaaddfc8408709e36c862f8c894b2af00789e",
+      "size_bytes": 1451,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/yolov5n.yaml",
+      "source_member": "models/yolov5n.yaml",
+      "sha256": "80cebd57d5321c35b164913b57f45f608de1098d35b73ff1536ecfe6ee61bb86",
+      "size_bytes": 1451,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/yolov5s.yaml",
+      "source_member": "models/yolov5s.yaml",
+      "sha256": "53efca5578d0dde2fbf32a5539425ad4f4b8caa50c3f81a4689ced32def90e23",
+      "size_bytes": 1451,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "models/yolov5x.yaml",
+      "source_member": "models/yolov5x.yaml",
+      "sha256": "c493bacea91d988c7b50e5c774eeadbf6cd0f142f279b3df701a53468ec0676b",
+      "size_bytes": 1451,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "prepare_confmix_windows.py",
+      "source_member": "prepare_confmix_windows.py",
+      "sha256": "1e1f82c7cb5b9b6114e715fb4aa414a4239aa23f6d85f58e5b7c278aa96e3779",
+      "size_bytes": 13202,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "requirements.txt",
+      "source_member": "requirements.txt",
+      "sha256": "92aa0797fa8dbea6a3bba9f53f2d8d8804bbedb6844726596a65c9391cafe601",
+      "size_bytes": 690,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "runs/train/city2foggy_source20/hyp.yaml",
+      "source_member": "runs/train/city2foggy_source20/hyp.yaml",
+      "sha256": "e6a6d755ad525c4dac609334c528ec21c219d4e355096b9b9599206c12115f4b",
+      "size_bytes": 401,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "runs/train/city2foggy_source20/opt.yaml",
+      "source_member": "runs/train/city2foggy_source20/opt.yaml",
+      "sha256": "af39d35a889da9e1ab46a33cc25be1bded404267c471f0a2914a7e8b879eff2a",
+      "size_bytes": 700,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "runs/train/city2foggy_source20/weights/last.pt",
+      "source_member": "runs/train/city2foggy_source20/weights/last.pt",
+      "sha256": "937c76b2377473251951ac82d297273bf856e373d170276f5697a92fe2eaff39",
+      "size_bytes": 14405231,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "train.py",
+      "source_member": "train.py",
+      "sha256": "c4df538254b22c8f93eaa93ba667e9acf8114f76f0e23532ed738b1f327caba9",
+      "size_bytes": 35792,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "uda_train.py",
+      "source_member": "uda_train.py",
+      "sha256": "53e5c1f5a3712ae924b2fd3e15736743f213f87c9cb0ff817552e2b83e6f0e6b",
+      "size_bytes": 53141,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "uda_train_gamma_ablation.py",
+      "source_member": "uda_train_gamma_ablation.py",
+      "sha256": "ae7d49b555fa78633335d1a5d0766881df86f40bf1963d87847f1d3b2b9a9049",
+      "size_bytes": 53427,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "uda_val.py",
+      "source_member": "uda_val.py",
+      "sha256": "f2586c7ba46e4288dbd91153caa2c7c249819e4d5b6a757e30dff2129b25014d",
+      "size_bytes": 19889,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/__init__.py",
+      "source_member": "utils/__init__.py",
+      "sha256": "1332744985848ca4ea3bcd46c07f82686387163d94ef8fd2ccfb047c0978f83e",
+      "size_bytes": 1093,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/activations.py",
+      "source_member": "utils/activations.py",
+      "sha256": "188f2bdd18e01f0c38f57451ec13da746753adfcadbd6eb02b31d06f7c751cb7",
+      "size_bytes": 3552,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/augmentations.py",
+      "source_member": "utils/augmentations.py",
+      "sha256": "827b03e236f557585f1783b0b9d810ab9676218c07ea69359c6a40d80ff2cb8f",
+      "size_bytes": 12258,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/autoanchor.py",
+      "source_member": "utils/autoanchor.py",
+      "sha256": "8c31bb393d20cb2a32a554ad399fad54f61b197ca48b1031fa5905f16b5370d7",
+      "size_bytes": 7613,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/autobatch.py",
+      "source_member": "utils/autobatch.py",
+      "sha256": "ec823462616d0d01c1d63c40e26ed970fc5a45deadd592db5a8d251d1777d67a",
+      "size_bytes": 2256,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/aws/__init__.py",
+      "source_member": "utils/aws/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/aws/resume.py",
+      "source_member": "utils/aws/resume.py",
+      "sha256": "7a0c4ba3323b7e98d5cad69274d9b81c16d7fae0ea36abc48198f29955975c54",
+      "size_bytes": 1238,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/benchmarks.py",
+      "source_member": "utils/benchmarks.py",
+      "sha256": "e42bb0f78b1381f2221acbbbb2ae2eddc5cadccf8ba7a41e3e3e9cf64c0a3742",
+      "size_bytes": 6519,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/callbacks.py",
+      "source_member": "utils/callbacks.py",
+      "sha256": "92293b4f46964a545d755fc587dbe0de2425587a72365dcb5cfea2a054086e90",
+      "size_bytes": 2473,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/dataloaders.py",
+      "source_member": "utils/dataloaders.py",
+      "sha256": "57e7b698e853d611b857e92696d648c22ee9365d806c4c6e4452676715ff3d74",
+      "size_bytes": 50824,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/downloads.py",
+      "source_member": "utils/downloads.py",
+      "sha256": "2a822a9dfe985f064a9fb90021ccf666d009932226a326e0c7928d900df10c23",
+      "size_bytes": 7289,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/flask_rest_api/example_request.py",
+      "source_member": "utils/flask_rest_api/example_request.py",
+      "sha256": "0a57c00ff555c76161c5403a69cb90afe90c227a29feee411b454fb750e2e938",
+      "size_bytes": 387,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/flask_rest_api/restapi.py",
+      "source_member": "utils/flask_rest_api/restapi.py",
+      "sha256": "b37150bedf7e9837beb9fc27f19716be961cdee4d8a61bf78ddf5cd957ee2044",
+      "size_bytes": 1456,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/general.py",
+      "source_member": "utils/general.py",
+      "sha256": "c0e7a19c7d87d7ca01e056ac751c26f77b114c20bf1f1d1fa1a2f1d09ca6dab6",
+      "size_bytes": 42742,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/google_app_engine/app.yaml",
+      "source_member": "utils/google_app_engine/app.yaml",
+      "sha256": "025cc2ecef7c20403a8d33cb30a541f6cada7f6199da90bfb8494e49d9c6abef",
+      "size_bytes": 188,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/loggers/__init__.py",
+      "source_member": "utils/loggers/__init__.py",
+      "sha256": "d0d5fe68c8a2372b400740e9eb379f86b7954cfc361da2b65cb002ff2df2b728",
+      "size_bytes": 8387,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/loggers/wandb/__init__.py",
+      "source_member": "utils/loggers/wandb/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/loggers/wandb/log_dataset.py",
+      "source_member": "utils/loggers/wandb/log_dataset.py",
+      "sha256": "b66bfa8230b71e978f25194533ef89ad08897cb2c3743b0946ec238dc08722c9",
+      "size_bytes": 1059,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/loggers/wandb/sweep.py",
+      "source_member": "utils/loggers/wandb/sweep.py",
+      "sha256": "d16dab35c21008680c111a10a40131785487249a14367b61b8ab655b84322e27",
+      "size_bytes": 1254,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/loggers/wandb/sweep.yaml",
+      "source_member": "utils/loggers/wandb/sweep.yaml",
+      "sha256": "5de2e47178c64cfa9fe8b68c8dfe582e292e25c3777599bc2fb414088f8e4dc8",
+      "size_bytes": 2606,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/loggers/wandb/wandb_utils.py",
+      "source_member": "utils/loggers/wandb/wandb_utils.py",
+      "sha256": "b032d525c23e3f58f3d32485f11033bd6d3d48c26e9b3fc99bbd259c45e0baa1",
+      "size_bytes": 28163,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/loss.py",
+      "source_member": "utils/loss.py",
+      "sha256": "c2b063187208a250f31999446b1e89eb74295204f9ac2dbd27e0b823c4e10131",
+      "size_bytes": 11021,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/metrics.py",
+      "source_member": "utils/metrics.py",
+      "sha256": "4b50eb16681809b07183a594741e489b60c09b23245afc76bff34e37207b314d",
+      "size_bytes": 14716,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/plots.py",
+      "source_member": "utils/plots.py",
+      "sha256": "5cf4891c665ad1e6db73cb8cbb8785800de224ca628cb037c8665026c9621ebb",
+      "size_bytes": 21636,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "utils/torch_utils.py",
+      "source_member": "utils/torch_utils.py",
+      "sha256": "0d6776dda1f9ba517dc89298187b07397c82c10155c0d95410fff22364570e72",
+      "size_bytes": 13746,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "val.py",
+      "source_member": "val.py",
+      "sha256": "3e2d40b8e69b99e0bd8de8edbbe085b36344657c5c91cf830e2ac62359581cef",
+      "size_bytes": 20066,
+      "byte_identical_to_archive": true
+    },
+    {
+      "path": "environment/collected_core.json",
+      "source_member": "_collection/environment.json",
+      "sha256": "ec148e7c8c3f02cfa0f17474dfcc251d86963a967c07e966f6a340c07cbe7baa",
+      "size_bytes": 699,
+      "byte_identical_to_archive": false,
+      "change": "Removed personal executable path; retained versions and collection scope."
+    },
+    {
+      "path": "environment/collected_pip_freeze.txt",
+      "source_member": "_collection/environment.json:pip_freeze.stdout",
+      "sha256": "82e1b21d5af01aa1b622d03954f691ea337e6c69a9ae35bf1a2c6ae7de4c216d",
+      "size_bytes": 960,
+      "byte_identical_to_archive": false,
+      "change": "Extracted successful pip-freeze package pins; normalized newlines."
+    },
+    {
+      "path": "data/Cityscapes2Foggy_local.yaml",
+      "source_member": null,
+      "sha256": "be8272ec6f856cd85769d42cce22ffe6d005efc9380aa4a2c12dac381c55d3ed",
+      "size_bytes": 439,
+      "byte_identical_to_archive": false,
+      "change": "New portable handoff configuration."
+    },
+    {
+      "path": ".gitignore",
+      "source_member": null,
+      "sha256": "5b8fa09d181d415e31690d6985ba293ce738dd030aa1211e9222f986705f847e",
+      "size_bytes": 955,
+      "byte_identical_to_archive": false,
+      "change": "New portable handoff configuration."
+    },
+    {
+      "path": ".gitattributes",
+      "source_member": null,
+      "sha256": "fda1f480bf0454796f6edc8e0a198299c36ccba1824e75d1d594bd6556cd3fe9",
+      "size_bytes": 118,
+      "byte_identical_to_archive": false,
+      "change": "New portable handoff configuration."
+    }
+  ]
+}
